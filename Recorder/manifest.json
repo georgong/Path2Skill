@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Skill Recorder",
+  "version": "1.2.0",
+  "description": "Record basic user interactions on web pages as a JSON trajectory.",
+  "permissions": ["storage", "tabs", "sidePanel", "notifications", "downloads", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Browser Skill Recorder",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["extensionConsole.js", "trajectoryReplay.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
